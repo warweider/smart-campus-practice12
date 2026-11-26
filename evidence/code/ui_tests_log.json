@@ -1,0 +1,68 @@
+[
+ {
+  "case": "T1",
+  "start": "700",
+  "end": 760,
+  "blocked": false,
+  "reason_code": "Reason code: AVAILABLE",
+  "result_excerpt": "Available |  | This time slot is free and meets all availability rules. |  | Reason code: AVAILABLE |  | Question ("
+ },
+ {
+  "case": "T2",
+  "start": "630",
+  "end": 690,
+  "blocked": false,
+  "reason_code": "Reason code: OVERLAP",
+  "result_excerpt": "Unavailable |  | Overlaps an existing booking (10:00\u201311:00). |  | Reason code: OVERLAP |  | Question (optional, max"
+ },
+ {
+  "case": "T3",
+  "start": "700",
+  "end": 760,
+  "blocked": true,
+  "reason_code": "Reason code: BLOCKED",
+  "result_excerpt": "Unavailable |  | This room is currently blocked for bookings. |  | Reason code: BLOCKED |  | Question (optional, ma"
+ },
+ {
+  "case": "T4",
+  "start": "700",
+  "end": 700,
+  "blocked": false,
+  "reason_code": "Reason code: INVALID_DURATION",
+  "result_excerpt": "Check failed |  | Start must be earlier than end. |  | Reason code: INVALID_DURATION |  | Question (optional, max 2"
+ },
+ {
+  "case": "T5",
+  "start": "700",
+  "end": 821,
+  "blocked": false,
+  "reason_code": "Reason code: INVALID_DURATION",
+  "result_excerpt": "Check failed |  | Booking duration is 121 minutes. Maximum allowed is 120 minutes. |  | Reason code: INVALID_DU"
+ },
+ {
+  "case": "T6",
+  "start": "480",
+  "end": 540,
+  "blocked": false,
+  "reason_code": "Reason code: PAST_TIME",
+  "result_excerpt": "Check failed |  | Start must be after the current time (09:00 / 540). |  | Reason code: PAST_TIME |  | Question (op"
+ },
+ {
+  "case": "T7",
+  "start": "660",
+  "end": 720,
+  "blocked": false,
+  "reason_code": "Reason code: AVAILABLE",
+  "result_excerpt": "Available |  | This time slot is free and meets all availability rules. |  | Reason code: AVAILABLE |  | Question ("
+ },
+ {
+  "case": "T8",
+  "bookings_before": "Existing bookings | 10:00 \u2013 11:00 | 60 min |  | Intervals that only touch at an endpoint (e.g. 11:00 start when a booking ends at 11:00) do not overlap.",
+  "bookings_after": "Existing bookings | 10:00 \u2013 11:00 | 60 min |  | Intervals that only touch at an endpoint (e.g. 11:00 start when a booking ends at 11:00) do not overlap.",
+  "unchanged": true
+ },
+ {
+  "narrow_scroll_width": 375,
+  "viewport": 375
+ }
+]

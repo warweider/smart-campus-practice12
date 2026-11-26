@@ -1,0 +1,18 @@
+
+ RUN  v1.6.1 /home/claude/p12/run
+
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T1 valid free interval -> Available
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T2 overlap with an existing booking -> Unavailable
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T3 blocked room -> Unavailable
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T4 duration = 0 -> validation error
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T5 duration = 121 -> validation error
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T6 past start time -> validation error
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T7 adjacent non-overlapping interval -> Available
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > T8 booking data unchanged after checks
+ ✓ tests/contract.test.ts > Practice #12 shared contract T1-T8 > extra: 120 minutes is allowed, non-numeric and out-of-day input is rejected
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:50:20
+   Duration  393ms (transform 62ms, setup 0ms, collect 63ms, tests 5ms, environment 0ms, prepare 79ms)
+

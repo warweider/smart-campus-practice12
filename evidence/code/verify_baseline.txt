@@ -1,0 +1,25 @@
+ ✓ tests/explain-regression.test.ts  (7 tests) 1212ms
+ ✓ tests/availability.test.ts  (12 tests) 6ms
+ ✓ tests/regression.test.ts  (3 tests) 5ms
+
+ Test Files  4 passed (4)
+      Tests  32 passed (32)
+   Start at  15:08:07
+   Duration  9.11s (transform 195ms, setup 0ms, collect 258ms, tests 7.55s, environment 1ms, prepare 409ms)
+
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1572 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:  0.39 kB
+dist/assets/index-B7Fn3am8.css   16.83 kB │ gzip:  3.63 kB
+dist/assets/index-GHeY7oiC.js   164.11 kB │ gzip: 52.00 kB
+✓ built in 3.34s

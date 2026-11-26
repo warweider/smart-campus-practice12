@@ -1,0 +1,86 @@
+### Comparative Evaluation: Code-Based vs. Low-Code
+
+| Dimension | Implementation A: Code-Based (React 18 + TS + Vite) | Implementation B: Low-Code (Appsmith Cloud) |
+| --- | --- | --- |
+| **Correctness** | **Partial / Split:** `src/contract.ts` meets AC1–AC6 in 41/41 Vitest unit tests, and existing UI tests pass 8/8 in headless Chrome. However, `src/App.tsx` still accepts start/end minutes instead of start/duration because `contract.ts` is not yet wired into the UI. | **Verified end-to-end (with UI defects):** 8/8 manual UI tests pass on the deployed app, and extracted JS logic matches the code-based contract across 16/16 test cases (T1–T7 + 9 edge cases). Remaining UI flaws: displays "UNAVAILABLE" instead of "Check failed" on validation errors, and renders escaped quotes in the bookings line. |
+| **Maintainability** | **High:** Pure TypeScript functions (`availability.ts`, `contract.ts`) with automated `npm run verify` gates (typecheck, lint, unit tests, build) prevent regressions. Requires local IDE/Node environment and manual UI integration. | **Moderate / Fragile:** Concise ~30-line JS Object, but prone to silent GUI misconfigurations (default naming collisions, pasted expression truncation, wrong property fields, stale deployments until manual re-deploy). Git sync is available (up to 3 repos) but currently disconnected. |
+| **Portability** | **High:** Standard Git-tracked text files (`package.json`, `package-lock.json`, TypeScript) runnable on any Node-capable host or static web server without vendor lock-in. | **Low:** Proprietary JSON export schema readable only by Appsmith. Moving off Appsmith requires rewriting both the UI bindings and `storeValue()` state management from scratch. |
+| **Cost & Time** | **$0 direct cost / ~5 min (this iteration):** Executed locally in ~5 minutes by an AI assistant because Bolt.new monthly free tokens were exhausted. Prior multi-practice build time (#05–#11) is unaccounted for. | **$0 direct cost / 27 min (this iteration):** Built from scratch in 27 minutes by a human (8m setup, 5m logic, 7m debugging, 7m testing). Free tier caps at 5 cloud users and 3 Git repos; scaling beyond limits incurs per-user SaaS fees. |
+| **Security** | **Strong client-side posture:** React escapes output by default; verified 0 DOM injections on XSS payloads; 0 production dependency vulnerabilities. 23 dev/build vulnerabilities (2 critical in `vitest` UI/`tinypool`, 13 high in `vite`/`rollup`) expose local/CI build environments if untrusted inputs or exposed dev servers are used. | **Inherited cloud risk:** No external datasources (`datasourceList = []`) and private access (`isPublic = false`), eliminating backend SQLi/API leak paths. However, security is not automatic: relies on Appsmith's multi-tenant cloud runtime, widget expression sanitization, `storeValue()` client state handling, and tenant RBAC/auth controls, none of which were penetration-tested.
+
+ |
+
+---
+
+### Unsupported Assumptions
+
+1. **End-to-End Contract Compliance in Implementation A:** Assuming Implementation A satisfies the Practice #12 user story because `npm run verify` and UI T1–T8 pass. In reality, `src/contract.ts` is isolated from `src/App.tsx`, meaning the live UI still operates on the legacy start/end minute contract rather than start + duration.
+
+
+2. **Apples-to-Apples Development Velocity:** Comparing the 5-minute AI-assisted incremental edit on an existing codebase (Practices #05–#11) directly against the 27-minute greenfield human build in Appsmith obscures total lifecycle effort and human-vs-AI baseline differences.
+
+
+3. **Production Readiness of Dev-Only Dependencies:** Assuming the 23 `npm audit` vulnerabilities (including critical flaws in `vitest` and `tinypool` and high-severity flaws in `vite`) carry zero risk because they are dev dependencies; an exposed dev server or compromised build pipeline can still be exploited.
+
+
+4. **Inherent Low-Code Security & Sanitization:** Assuming Appsmith's `Text` widget and `storeValue()` automatically neutralize XSS or injection payloads simply because no database is connected (`datasourceList = []`), or that `isPublic = false` guarantees strict tenant isolation without verifying workspace sharing settings.
+
+
+5. **Stateless / Fixed-Clock Validity:** Both implementations hardcode `now = 540` (09:00) and static fictional bookings (`10:00–11:00`) without concurrent multi-user state or real-time clock synchronization, which cannot be assumed safe for production room scheduling.
+
+
+
+---
+
+### Risks and Observable Verification Evidence
+
+* **Risk 1: Unwired Contract in Code-Based UI (Functional Regression)**
+* *Description:* Users interacting with `App.tsx` cannot enter duration or trigger the new `contract.ts` validation rules (`INVALID_DURATION`, `PAST_TIME`).
+
+
+* *Observable Verification Evidence:* Rendered DOM of `App.tsx` showing an input labeled for "Duration" rather than "End time", plus end-to-end headless Chrome test logs confirming `contract.ts` reason codes appear in the visible UI message.
+
+
+
+
+* **Risk 2: Low-Code UI State & Formatting Defects (Usability / Misleading Output)**
+* *Description:* Appsmith displays `"UNAVAILABLE"` instead of `"Check failed"` on invalid inputs and renders escaped quotes in the bookings string, violating AC6 clarity.
+
+
+* *Observable Verification Evidence:* Live browser screenshots and DOM text captures from the deployed Appsmith URL for invalid input test cases (e.g., negative duration, non-numeric text) showing `"Check failed"` and unescaped booking formatting.
+
+
+
+
+* **Risk 3: Unaudited XSS & Expression Injection in Appsmith Widgets (Security)**
+* *Description:* Unlike Implementation A, Implementation B was never tested with XSS payloads in its text inputs or `storeValue()` bindings, and escaped quotes in the bookings display indicate fragile string serialization.
+
+
+* *Observable Verification Evidence:* Browser DevTools DOM inspection and console logs after submitting standard XSS payloads (e.g., `<script>`, `<img onerror=...>`) into both Appsmith `Input` widgets, confirming 0 injected DOM nodes and 0 script executions.
+
+
+
+
+* **Risk 4: Unversioned Low-Code Configuration & Stale Deployments (Maintainability / Availability)**
+* *Description:* Because Git connect is disabled on Appsmith, logic edits lack diff history or rollback capability, and manual re-deployment can be forgotten after edits.
+
+
+* *Observable Verification Evidence:* Connected Git repository commit history showing automated JSON syncs from Appsmith, alongside a deployment verification check confirming the live URL hash/timestamp matches the latest editor commit.
+
+
+
+
+* **Risk 5: Dev Server & Build Tooling Exposure in Code-Based Repo (Supply Chain / CI Security)**
+* *Description:* Critical vulnerabilities in `vitest` UI server/`tinypool` and high-severity issues in `vite`/`rollup` expose developer machines or CI runners if dev servers bind to network interfaces or process untrusted PRs.
+
+
+* *Observable Verification Evidence:* Clean `npm audit` report (0 critical/high advisories) after upgrading tooling, and `vite.config.ts` / process network bindings (`lsof` / `netstat`) confirming `server.host` is restricted to `localhost` (`127.0.0.1`).
+
+
+
+
+* **Risk 6: SaaS Platform Lock-In & Quota Exhaustion (Cost / Continuity)**
+* *Description:* Implementation A is already blocked from Bolt.new due to exhausted monthly tokens, while Implementation B will hit hard walls at >5 users or >3 repositories on Appsmith's free tier.
+
+
+* *Observable Verification Evidence:* Appsmith workspace billing/usage dashboard showing active user count (<5) and connected repo count (<3), paired with a documented CI/CD deployment pipeline for Implementation A that operates independently of Bolt.new.

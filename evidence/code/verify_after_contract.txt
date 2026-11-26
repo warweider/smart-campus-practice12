@@ -1,0 +1,47 @@
+
+> vite-react-typescript-starter@0.0.0 verify
+> npm run typecheck && npm run lint && npm test && npm run build
+
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /home/claude/p12/run
+
+ ✓ tests/explain.test.ts  (10 tests) 6322ms
+ ✓ tests/contract.test.ts  (9 tests) 7ms
+ ✓ tests/explain-regression.test.ts  (7 tests) 1209ms
+ ✓ tests/availability.test.ts  (12 tests) 5ms
+ ✓ tests/regression.test.ts  (3 tests) 3ms
+
+ Test Files  5 passed (5)
+      Tests  41 passed (41)
+   Start at  15:50:07
+   Duration  9.16s (transform 184ms, setup 0ms, collect 235ms, tests 7.55s, environment 1ms, prepare 600ms)
+
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1572 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:  0.39 kB
+dist/assets/index-B7Fn3am8.css   16.83 kB │ gzip:  3.63 kB
+dist/assets/index-GHeY7oiC.js   164.11 kB │ gzip: 52.00 kB
+✓ built in 2.45s
+EXIT=0

@@ -1,0 +1,38 @@
+[
+ {
+  "start": "abc",
+  "end": "720",
+  "accepted_value": "abc",
+  "result": "Check failed |  | Start and end must be whole numbers (minutes after midnight). |  | Reason code: INVALID_INPUT |  | Question"
+ },
+ {
+  "start": "-5",
+  "end": "60",
+  "accepted_value": "-5",
+  "result": "Check failed |  | Times must be between 0 and 1440 (00:00 and 24:00). |  | Reason code: INVALID_INPUT |  | Question (optional"
+ },
+ {
+  "start": "99999",
+  "end": "100000",
+  "accepted_value": "99999",
+  "result": "Check failed |  | Times must be between 0 and 1440 (00:00 and 24:00). |  | Reason code: INVALID_INPUT |  | Question (optional"
+ },
+ {
+  "start": "1e3",
+  "end": "1060",
+  "accepted_value": "1e3",
+  "result": "Check failed |  | Start and end must be whole numbers (minutes after midnight). |  | Reason code: INVALID_INPUT |  | Question"
+ },
+ {
+  "start": "<b>x</b>",
+  "end": "720",
+  "accepted_value": "<b>x</b>",
+  "result": "Check failed |  | Start and end must be whole numbers (minutes after midnight). |  | Reason code: INVALID_INPUT |  | Question"
+ },
+ {
+  "xss_payload_in_question": "<img src=x onerror=\"console.log(1)\"><b>BOLD</b><script>console.log(2)</script>",
+  "img_elements_injected": 0,
+  "bold_tag_rendered": 0,
+  "dialogs": []
+ }
+]

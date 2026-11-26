@@ -1,0 +1,18 @@
+T1                 low-code=AVAILABLE        code=AVAILABLE        SAME
+T2                 low-code=OVERLAP          code=OVERLAP          SAME
+T3                 low-code=BLOCKED          code=BLOCKED          SAME
+T4                 low-code=INVALID_DURATION code=INVALID_DURATION SAME
+T5                 low-code=INVALID_DURATION code=INVALID_DURATION SAME
+T6                 low-code=PAST_TIME        code=PAST_TIME        SAME
+T7                 low-code=AVAILABLE        code=AVAILABLE        SAME
+X1 120 min         low-code=AVAILABLE        code=AVAILABLE        SAME
+X2 abc             low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X3 -5              low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X4 1e3             low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X5 html            low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X6 empty           low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X7 end>1440        low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X8 blocked+empty   low-code=INVALID_INPUT    code=INVALID_INPUT    SAME
+X9 blocked+0       low-code=BLOCKED          code=BLOCKED          SAME
+
+16/16 identical decisions; Appsmith BOOKINGS unchanged: true; code bookings unchanged: true

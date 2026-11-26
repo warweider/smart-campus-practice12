@@ -1,0 +1,48 @@
+--- /tmp/App.before.tsx	2026-11-26 15:55:09.562962550 +0500
++++ src/App.tsx	2026-11-26 15:55:09.610792356 +0500
+@@ -11,6 +11,7 @@
+   Sparkles,
+ } from 'lucide-react';
+ import { evaluate, toHHMM, DAY_MINUTES, MAX_DURATION, type Booking, type Verdict } from '@/availability';
++import { checkContract, type ReasonCode } from '@/contract';
+ import { buildExplainInput, type ExplainInput } from './explain/contract';
+ import { getExplanation, createRequestGate, type ExplainResult } from './explain/explainService';
+ 
+@@ -28,6 +29,7 @@
+   const [startInput, setStartInput] = useState('');
+   const [endInput, setEndInput] = useState('');
+   const [verdict, setVerdict] = useState<Verdict | null>(null);
++  const [reasonCode, setReasonCode] = useState<ReasonCode | null>(null);
+ 
+   const [question, setQuestion] = useState('');
+   const [explainState, setExplainState] = useState<
+@@ -51,6 +53,9 @@
+ 
+   const handleCheck = () => {
+     setVerdict(evaluate(startInput, endInput, now, blocked, bookings));
++    // Practice #12 shared contract: duration = end - start; the reason code is shown under the verdict.
++    const duration = startInput.trim() === '' || endInput.trim() === '' ? '' : String(Number(endInput) - Number(startInput));
++    setReasonCode(checkContract({ start: startInput, duration, blocked }, now, bookings).reasonCode);
+     explainGate.invalidate();
+     setExplainState({ status: 'idle' });
+     setExplainInput(null);
+@@ -60,6 +65,7 @@
+     setStartInput('');
+     setEndInput('');
+     setVerdict(null);
++    setReasonCode(null);
+     setQuestion('');
+     explainGate.invalidate();
+     setExplainState({ status: 'idle' });
+@@ -255,6 +261,11 @@
+             </div>
+ 
+             {verdict && <ResultPanel verdict={verdict} />}
++            {verdict && reasonCode && (
++              <p data-testid="reason-code" className="mt-2 text-xs text-slate-500">
++                Reason code: <span className="font-mono">{reasonCode}</span>
++              </p>
++            )}
+ 
+             {verdict && (
+               <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
